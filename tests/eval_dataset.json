@@ -1,0 +1,98 @@
+[
+  {
+    "id": "battery_pack",
+    "requirement": "The battery pack shall be characterized by its capacity, its nominal voltage and its mass.",
+    "expected": {
+      "component_name": "BatteryPack",
+      "attributes": [
+        {"name": "capacity", "type": "Capacity"},
+        {"name": "nominal_voltage", "type": "Voltage"},
+        {"name": "mass", "type": "Mass"}
+      ]
+    }
+  },
+  {
+    "id": "signal_generator",
+    "requirement": "The signal generator shall specify its carrier frequency, its output power and its serial number.",
+    "expected": {
+      "component_name": "SignalGenerator",
+      "attributes": [
+        {"name": "carrier_frequency", "type": "Frequency"},
+        {"name": "output_power", "type": "Power"},
+        {"name": "serial_number", "type": "String"}
+      ]
+    }
+  },
+  {
+    "id": "rf_amplifier",
+    "requirement": "The RF amplifier shall be characterized by its center frequency, its output power and its operating temperature.",
+    "expected": {
+      "component_name": "RFAmplifier",
+      "attributes": [
+        {"name": "center_frequency", "type": "Frequency"},
+        {"name": "output_power", "type": "Power"},
+        {"name": "operating_temperature", "type": "Temperature"}
+      ]
+    }
+  },
+  {
+    "id": "power_supply",
+    "requirement": "The power supply shall define its output voltage, its maximum power and its channel count.",
+    "expected": {
+      "component_name": "PowerSupply",
+      "attributes": [
+        {"name": "output_voltage", "type": "Voltage"},
+        {"name": "maximum_power", "type": "Power"},
+        {"name": "channel_count", "type": "Integer"}
+      ]
+    }
+  },
+  {
+    "id": "temperature_sensor",
+    "requirement": "The temperature sensor shall specify its minimum temperature, its maximum temperature and its supply voltage.",
+    "expected": {
+      "component_name": "TemperatureSensor",
+      "attributes": [
+        {"name": "minimum_temperature", "type": "Temperature"},
+        {"name": "maximum_temperature", "type": "Temperature"},
+        {"name": "supply_voltage", "type": "Voltage"}
+      ]
+    }
+  },
+  {
+    "id": "antenna_module",
+    "requirement": "The antenna module shall be characterized by its resonant frequency, its gain factor and its mass.",
+    "expected": {
+      "component_name": "AntennaModule",
+      "attributes": [
+        {"name": "resonant_frequency", "type": "Frequency"},
+        {"name": "gain_factor", "type": "Real"},
+        {"name": "mass", "type": "Mass"}
+      ]
+    }
+  },
+  {
+    "id": "oscilloscope_probe",
+    "requirement": "The oscilloscope probe shall define its bandwidth frequency, its maximum voltage and its attenuation ratio.",
+    "expected": {
+      "component_name": "OscilloscopeProbe",
+      "attributes": [
+        {"name": "bandwidth_frequency", "type": "Frequency"},
+        {"name": "maximum_voltage", "type": "Voltage"},
+        {"name": "attenuation_ratio", "type": "Real"}
+      ]
+    }
+  },
+  {
+    "id": "safety_relay",
+    "requirement": "The safety relay shall specify its switching voltage, its cycle count and whether fault_latched is true.",
+    "expected": {
+      "component_name": "SafetyRelay",
+      "attributes": [
+        {"name": "switching_voltage", "type": "Voltage"},
+        {"name": "cycle_count", "type": "Integer"},
+        {"name": "fault_latched", "type": "Boolean"}
+      ]
+    }
+  }
+]
