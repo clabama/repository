@@ -88,4 +88,5 @@ Running `test_ai_eval.py` also generates a human-readable summary table at `repo
 - to be done
 
 ### CI Visibility (`.github/workflows/ci.yml`)
-Every push, pull request, or manual `workflow_dispatch` runs the full pipeline on GitHub Actions, publishes `reports/ai_eval_summary.md` directly to the **GitHub Job Summary** (`$GITHUB_STEP_SUMMARY`), and uploads both Markdown and JUnit XML reports (`unit-junit.xml`, `ai-junit.xml`) as downloadable artifacts using `if: always()` so diagnostics remain visible even on blocked merges.
+- Every push, pull request, or manual `workflow_dispatch` runs the full pipeline on GitHub Actions, publishes `reports/ai_eval_summary.md` directly to the GitHub Job Summary (`$GITHUB_STEP_SUMMARY`), and uploads reports as downloadable artifacts 
+- using `if: always()` so diagnostics remain visible even on blocked merges.
