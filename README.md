@@ -95,3 +95,4 @@ Running `test_ai_eval.py` also generates a human-readable summary table at `repo
 ### CI Visibility (`.github/workflows/ci.yml`)
 - Every push, pull request, or manual `workflow_dispatch` runs the full pipeline on GitHub Actions, publishes `reports/ai_eval_summary.md` directly to the GitHub Job Summary (`$GITHUB_STEP_SUMMARY`), and uploads reports as downloadable artifacts 
 - using `if: always()` so diagnostics remain visible even on blocked merges.
+![image](image.png) evidence of pipeline run
