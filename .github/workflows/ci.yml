@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Static, Unit & AI Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev --python 3.13
+
+      - name: Static checks (ruff & mypy)
+        run: |
+          uv run --no-sync ruff format --check src tests
+          uv run --no-sync ruff check src tests
+          uv run --no-sync mypy src tests
+
+      - name: Deterministic unit tests
+        run: uv run --no-sync pytest tests/test_unit.py -v --junitxml=reports/unit-junit.xml
+
+      - name: Install Ollama and pull model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          if ! curl -sf http://localhost:11434/api/tags > /dev/null; then
+            nohup ollama serve > ollama.log 2>&1 &
+          fi
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:11434/api/tags > /dev/null && break
+            sleep 1
+          done
+          ollama pull qwen2.5:1.5b
+
+      - name: AI quality & regression tests
+        run: uv run --no-sync pytest tests/test_ai_eval.py -v --junitxml=reports/ai-junit.xml
+
+      - name: Publish AI summary to GitHub UI
+        if: always()
+        run: |
+          if [ -f reports/ai_eval_summary.md ]; then
+            cat reports/ai_eval_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/

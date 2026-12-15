@@ -59,3 +59,15 @@ def extract_component(
     prompt = build_prompt(requirement, version=prompt_version)
     raw_output = llm.generate(prompt)
     return parse_output(raw_output)
+
+
+if __name__ == "__main__":
+    import sys
+
+    from req2model.llms import OllamaLLM
+
+    req_text = " ".join(sys.argv[1:]) or (
+        "The battery pack shall be characterized by its capacity, its nominal voltage and its mass."
+    )
+    component = extract_component(req_text, llm=OllamaLLM())
+    print(component.model_dump_json(indent=2))
