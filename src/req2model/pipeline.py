@@ -65,9 +65,16 @@ if __name__ == "__main__":
     import sys
 
     from req2model.llms import OllamaLLM
+    from req2model.sysml import to_sysml, validate_sysml
 
-    req_text = " ".join(sys.argv[1:]) or (
+    args = [a for a in sys.argv[1:] if a != "--sysml"]
+    req_text = " ".join(args) or (
         "The battery pack shall be characterized by its capacity, its nominal voltage and its mass."
     )
     component = extract_component(req_text, llm=OllamaLLM())
-    print(component.model_dump_json(indent=2))
+    if "--sysml" in sys.argv[1:]:
+        sysml_output = to_sysml(component)
+        validate_sysml(sysml_output)
+        print(sysml_output)
+    else:
+        print(component.model_dump_json(indent=2))

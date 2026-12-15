@@ -7,6 +7,7 @@ from pathlib import Path
 from req2model.llms import OllamaLLM
 from req2model.models import Component
 from req2model.pipeline import extract_component
+from req2model.sysml import to_sysml, validate_sysml
 
 DATASET_PATH = Path("tests/eval_dataset.json")
 REPORT_PATH = Path("reports/ai_eval_summary.md")
@@ -50,6 +51,7 @@ def evaluate_prompt(prompt_version: str, runs_per_case: int = 3) -> dict[str, fl
             llm = OllamaLLM(model="qwen2.5:1.5b", seed=42 + trial)
             try:
                 predicted = extract_component(case["requirement"], llm, prompt_version)
+                validate_sysml(to_sysml(predicted))
                 recall, precision, type_acc = score_prediction(expected, predicted)
                 results.append((1.0, recall, precision, type_acc))
             except ValueError:

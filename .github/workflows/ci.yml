@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    name: Static, Unit & AI Tests
+    name: Static, Unit, SysML & AI Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +27,9 @@ jobs:
 
       - name: Deterministic unit tests
         run: uv run --no-sync pytest tests/test_unit.py -v --junitxml=reports/unit-junit.xml
+
+      - name: SysML v2 model tests
+        run: uv run --no-sync pytest tests/test_sysml.py -v --junitxml=reports/sysml-junit.xml
 
       - name: Install Ollama and pull model
         run: |
